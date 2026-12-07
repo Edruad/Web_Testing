@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data Barang - Horti Jaya Lestari</title>
+<link rel="stylesheet" href="../Css/style.css">
+</head>
+<body>
+
+<header>
+  <div class="header-brand">
+    <span class="header-logo">🥬</span>
+    <div>
+      <h1>Horti Jaya Lestari</h1>
+      <p>Kontrol Stok Gudang Sayuran</p>
+    </div>
+  </div>
+  <div class="header-right">
+    <div class="header-user">
+      <div class="header-user-name" id="namaUser"></div>
+      <div class="role-tag" id="peranUser"></div>
+    </div>
+    <button id="btnHamburger" class="hamburger" aria-label="Buka menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<nav id="navUtama">
+    <a href="dashboard.html">📊 Dashboard</a>
+    <a href="barang-masuk.html">📥 Barang Masuk</a>
+    <a href="barang-keluar.html">📤 Barang Keluar</a>
+    <a class="active khusus-admin" href="data-barang.html">🥕 Data Barang</a>
+    <a class="khusus-admin" href="laporan.html">📋 Laporan</a>
+    <a class="khusus-admin" href="akun.html">👤 Akun</a>
+    <button type="button" class="nav-logout" id="logoutBtn">🚪 Keluar</button>
+</nav>
+
+<main>
+  <div class="akses-ditolak" id="aksesDitolak" hidden>
+    <p><span class="badge badge-danger">Akses Ditolak</span></p>
+    <p>Halaman ini hanya dapat diakses oleh Admin.</p>
+  </div>
+
+  <div id="isiHalaman">
+    <h2 class="page-title">Data Barang</h2>
+
+    <div class="grid2">
+      <form class="card" id="formBarang" novalidate>
+        <p class="section-title">Tambah Barang</p>
+        <label for="fbNama">Nama</label>
+        <input type="text" id="fbNama">
+        <label for="fbKategori">Kategori</label>
+        <input type="text" id="fbKategori">
+        <label for="fbSatuan">Satuan</label>
+        <input type="text" id="fbSatuan" placeholder="kg">
+        <label for="fbMin">Stok Minimum</label>
+        <input type="number" id="fbMin" min="0" step="1">
+        <button type="submit" class="btn">Simpan</button>
+        <p class="error-text" id="pesanError" hidden></p>
+      </form>
+
+      <div class="card">
+        <p class="section-title">Daftar Barang</p>
+        <div class="empty-state" id="kosongBarang" hidden>
+          <span class="empty-state-icon">🥕</span>Belum ada data barang.
+        </div>
+        <div class="table-wrapper" id="tabelBarang">
+          <table>
+            <thead>
+              <tr><th>Nama</th><th>Kategori</th><th>Satuan</th><th>Stok</th><th>Min</th><th></th></tr>
+            </thead>
+            <tbody id="tbodyBarang"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="../Js/script.js"></script>
+<script>
+  initDataBarang();
+</script>
+</body>
+</html>

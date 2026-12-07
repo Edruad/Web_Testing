@@ -1,0 +1,25 @@
+{
+  "name": "horti-jaya-react",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently \"npm:css:watch\" \"vite\"",
+    "build": "npm run css && vite build",
+    "preview": "vite preview",
+    "css": "tailwindcss -i ./src/input.css -o ./src/tailwind-output.css --minify",
+    "css:watch": "tailwindcss -i ./src/input.css -o ./src/tailwind-output.css --watch"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "@vitejs/plugin-react": "^6.3.1",
+    "concurrently": "^10.1.0",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.1"
+  }
+}

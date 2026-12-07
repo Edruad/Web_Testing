@@ -1,0 +1,27 @@
+/* Input untuk Tailwind CLI. Hasilnya: src/tailwind-output.css
+   Jalankan: npm run css
+   Konfigurasi Tailwind ditulis langsung di CSS ini (tanpa tailwind.config.js). */
+@import "tailwindcss";
+
+/* Tema warna sayuran / pertanian (hijau & oranye tanah).
+   Jadi utility Tailwind, contoh: bg-hijau-tua, text-teks-lemah, border-garis */
+@theme {
+  --color-hijau-tua: #2f4f3a;
+  --color-hijau: #3e6b4d;
+  --color-hijau-muda: #6b9b5e;
+  --color-sage: #dce5d5;
+  --color-sage-muda: #eef2e8;
+  --color-krem: #f4f1ea;
+  --color-oranye: #c2742e;
+  --color-oranye-tua: #a8611f;
+  --color-oranye-muda: #f3e3d1;
+  --color-merah: #b5452f;
+  --color-merah-muda: #f6dfd8;
+  --color-biru: #2f5c8a;
+  --color-biru-muda: #dce8f3;
+  --color-garis: #d8cfbb;
+  --color-teks: #2a2a22;
+  --color-teks-lemah: #6a7262;
+  --shadow-kartu: 0 2px 6px rgba(47, 79, 58, 0.08);
+  --shadow-kartu-hover: 0 10px 24px rgba(47, 79, 58, 0.14);
+}

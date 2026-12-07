@@ -1,0 +1,21 @@
+/* CSS biasa untuk hal yang susah ditulis pakai utility Tailwind */
+
+/* ===== BASE ===== */
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background-color: #f4f1ea; /* krem */
+  color: #2a2a22; /* teks */
+  font-size: 17.5px;
+  line-height: 1.65;
+}
+
+/* ===== LATAR HALAMAN LOGIN: pola sayuran + gradasi ===== */
+.bg-login {
+  background-color: #2f4f3a;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='%23ffffff' fill-opacity='0.07'%3E%3Cpath d='M20 30 Q30 10 45 25 Q35 28 32 38 Q26 32 20 30Z'/%3E%3Ccircle cx='100' cy='20' r='9'/%3E%3Cpath d='M95 95 L108 60 L118 95Z'/%3E%3Cpath d='M55 100 Q68 82 82 100 Q70 104 68 115 Q60 106 55 100Z'/%3E%3Ccircle cx='20' cy='110' r='7'/%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(160deg, #2f4f3a 0%, #3e6b4d 55%, #c2742e 180%);
+  background-repeat: repeat, no-repeat;
+  background-size: 140px 140px, cover;
+}

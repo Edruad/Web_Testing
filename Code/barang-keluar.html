@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Barang Keluar - Horti Jaya Lestari</title>
+<link rel="stylesheet" href="../Css/style.css">
+</head>
+<body>
+
+<header>
+  <div class="header-brand">
+    <span class="header-logo">🥬</span>
+    <div>
+      <h1>Horti Jaya Lestari</h1>
+      <p>Kontrol Stok Gudang Sayuran</p>
+    </div>
+  </div>
+  <div class="header-right">
+    <div class="header-user">
+      <div class="header-user-name" id="namaUser"></div>
+      <div class="role-tag" id="peranUser"></div>
+    </div>
+    <button id="btnHamburger" class="hamburger" aria-label="Buka menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<nav id="navUtama">
+    <a href="dashboard.html">📊 Dashboard</a>
+    <a href="barang-masuk.html">📥 Barang Masuk</a>
+    <a class="active" href="barang-keluar.html">📤 Barang Keluar</a>
+    <a class="khusus-admin" href="data-barang.html">🥕 Data Barang</a>
+    <a class="khusus-admin" href="laporan.html">📋 Laporan</a>
+    <a class="khusus-admin" href="akun.html">👤 Akun</a>
+    <button type="button" class="nav-logout" id="logoutBtn">🚪 Keluar</button>
+</nav>
+
+<main>
+  <div class="akses-ditolak" id="aksesDitolak" hidden>
+    <p><span class="badge badge-danger">Akses Ditolak</span></p>
+    <p>Halaman ini hanya dapat diakses oleh Admin.</p>
+  </div>
+
+  <div id="isiHalaman">
+    <h2 class="page-title">Catat Barang Keluar</h2>
+
+    <div class="grid2">
+      <form class="card" id="formKeluar" novalidate>
+        <label for="fkBarang">Barang</label>
+        <select id="fkBarang"></select>
+        <label for="fkJumlah">Jumlah Keluar</label>
+        <input type="number" id="fkJumlah" min="1" step="1">
+        <label for="fkTanggal">Tanggal</label>
+        <input type="date" id="fkTanggal">
+        <p class="form-helper">Jam dicatat otomatis sesuai jam perangkat saat disimpan.</p>
+        <label for="fkTujuan">Tujuan</label>
+        <input type="text" id="fkTujuan" placeholder="Supermarket A">
+        <button type="submit" class="btn orange">📤 Keluarkan (FIFO otomatis)</button>
+        <p class="error-text" id="pesanError" hidden></p>
+      </form>
+
+      <div class="card">
+        <p class="section-title">Riwayat Keluar Terbaru</p>
+        <div class="empty-state" id="kosongKeluar" hidden>
+          <span class="empty-state-icon">📭</span>Belum ada riwayat barang keluar.
+        </div>
+        <div class="table-wrapper" id="tabelKeluar">
+          <table>
+            <thead>
+              <tr><th>Barang</th><th>Jumlah</th><th>Tanggal</th><th>Jam</th><th>Tujuan</th><th>Dicatat Oleh</th></tr>
+            </thead>
+            <tbody id="tbodyKeluar"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="../Js/script.js"></script>
+<script>
+  initBarangKeluar();
+</script>
+</body>
+</html>

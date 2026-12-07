@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Barang Masuk - Horti Jaya Lestari</title>
+<link rel="stylesheet" href="../Css/style.css">
+</head>
+<body>
+
+<header>
+  <div class="header-brand">
+    <span class="header-logo">🥬</span>
+    <div>
+      <h1>Horti Jaya Lestari</h1>
+      <p>Kontrol Stok Gudang Sayuran</p>
+    </div>
+  </div>
+  <div class="header-right">
+    <div class="header-user">
+      <div class="header-user-name" id="namaUser"></div>
+      <div class="role-tag" id="peranUser"></div>
+    </div>
+    <button id="btnHamburger" class="hamburger" aria-label="Buka menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<nav id="navUtama">
+    <a href="dashboard.html">📊 Dashboard</a>
+    <a class="active" href="barang-masuk.html">📥 Barang Masuk</a>
+    <a href="barang-keluar.html">📤 Barang Keluar</a>
+    <a class="khusus-admin" href="data-barang.html">🥕 Data Barang</a>
+    <a class="khusus-admin" href="laporan.html">📋 Laporan</a>
+    <a class="khusus-admin" href="akun.html">👤 Akun</a>
+    <button type="button" class="nav-logout" id="logoutBtn">🚪 Keluar</button>
+</nav>
+
+<main>
+  <div class="akses-ditolak" id="aksesDitolak" hidden>
+    <p><span class="badge badge-danger">Akses Ditolak</span></p>
+    <p>Halaman ini hanya dapat diakses oleh Admin.</p>
+  </div>
+
+  <div id="isiHalaman">
+    <h2 class="page-title">Catat Barang Masuk</h2>
+
+    <div class="grid2">
+      <form class="card" id="formMasuk" novalidate>
+        <label for="fmBarang">Barang</label>
+        <select id="fmBarang"></select>
+        <label for="fmJumlah">Jumlah</label>
+        <input type="number" id="fmJumlah" min="1" step="1">
+        <label for="fmTanggal">Tanggal Masuk</label>
+        <input type="date" id="fmTanggal">
+        <p class="form-helper">Jam dicatat otomatis sesuai jam perangkat saat disimpan.</p>
+        <button type="submit" class="btn">📥 Simpan</button>
+        <p class="error-text" id="pesanError" hidden></p>
+      </form>
+
+      <div class="card">
+        <p class="section-title">Riwayat Masuk Terbaru</p>
+        <div class="empty-state" id="kosongMasuk" hidden>
+          <span class="empty-state-icon">📭</span>Belum ada riwayat barang masuk.
+        </div>
+        <div class="table-wrapper" id="tabelMasuk">
+          <table>
+            <thead>
+              <tr><th>Barang</th><th>Jumlah</th><th>Tanggal</th><th>Jam</th><th>Dicatat Oleh</th></tr>
+            </thead>
+            <tbody id="tbodyMasuk"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="../Js/script.js"></script>
+<script>
+  initBarangMasuk();
+</script>
+</body>
+</html>

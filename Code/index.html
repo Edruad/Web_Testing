@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Horti Jaya Lestari - Sistem Kontrol Stok</title>
+<link rel="stylesheet" href="../Css/style.css">
+</head>
+<body>
+
+<header class="landing-header">
+  <div class="landing-header-brand">
+    <span class="landing-logo">🥬</span>
+    <div>
+      <h1>Horti Jaya Lestari</h1>
+      <p>Kontrol Stok Gudang Sayuran</p>
+    </div>
+  </div>
+  <a class="btn" href="login.html">Masuk</a>
+</header>
+
+<section class="hero">
+  <div class="hero-inner hero-inner-split">
+    <div class="hero-text">
+      <span class="hero-badge">🌱 Sistem Inventory Control</span>
+      <h2>Stok Sayuran Selalu Akurat,<br>Barang Selalu Segar</h2>
+      <p>Mencatat keluar masuk barang secara langsung, menjaga kesesuaian stok fisik dengan data sistem, serta memastikan barang yang lebih lama tersimpan diprioritaskan keluar lebih dahulu.</p>
+      <a class="btn orange btn-lg" href="login.html">Masuk ke Sistem &rarr;</a>
+
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-number">5+</div>
+          <div class="hero-stat-label">Jenis Sayuran</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-number">FIFO</div>
+          <div class="hero-stat-label">Keluar Otomatis</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-number">24/7</div>
+          <div class="hero-stat-label">Pemantauan Stok</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <svg viewBox="0 0 320 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi keranjang sayuran">
+        <ellipse cx="160" cy="258" rx="120" ry="14" fill="rgba(0,0,0,0.15)"/>
+        <g>
+          <path d="M40 150 L280 150 L260 250 Q160 270 60 250 Z" fill="#B98A4E"/>
+          <path d="M40 150 L280 150 L272 180 L48 180 Z" fill="#C89A5E"/>
+          <line x1="58" y1="150" x2="68" y2="252" stroke="#9C7038" stroke-width="4"/>
+          <line x1="110" y1="150" x2="115" y2="262" stroke="#9C7038" stroke-width="4"/>
+          <line x1="162" y1="150" x2="162" y2="266" stroke="#9C7038" stroke-width="4"/>
+          <line x1="214" y1="150" x2="209" y2="262" stroke="#9C7038" stroke-width="4"/>
+          <line x1="262" y1="150" x2="252" y2="252" stroke="#9C7038" stroke-width="4"/>
+        </g>
+        <g>
+          <ellipse cx="110" cy="128" rx="30" ry="24" fill="#6B9B5E"/>
+          <ellipse cx="85" cy="118" rx="20" ry="17" fill="#6B9B5E"/>
+          <ellipse cx="135" cy="118" rx="20" ry="17" fill="#6B9B5E"/>
+          <ellipse cx="110" cy="105" rx="22" ry="18" fill="#7FAE70"/>
+          <rect x="102" y="128" width="16" height="22" rx="4" fill="#C8BE93"/>
+        </g>
+        <g>
+          <circle cx="180" cy="128" r="26" fill="#C2452E"/>
+          <path d="M170 106 Q180 94 190 106 Q182 100 178 108 Q176 100 170 106 Z" fill="#6B9B5E"/>
+        </g>
+        <g>
+          <path d="M230 150 L245 92 L256 150 Z" fill="#E08A33"/>
+          <path d="M238 92 Q245 72 252 92" stroke="#6B9B5E" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <path d="M243 90 Q248 70 254 90" stroke="#7FAE70" stroke-width="5" fill="none" stroke-linecap="round"/>
+        </g>
+        <g>
+          <ellipse cx="60" cy="118" rx="16" ry="14" fill="#E3B23C" transform="rotate(-10 60 118)"/>
+          <path d="M60 104 Q64 94 70 100" stroke="#6B9B5E" stroke-width="4" fill="none" stroke-linecap="round"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<main class="landing-main">
+
+  <section class="landing-section">
+    <h3 class="section-title">Tentang PT Horti Jaya Lestari</h3>
+    <div class="card about-card">
+      <svg class="about-visual" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi perkebunan sayur">
+        <circle cx="60" cy="60" r="56" fill="#EEF2E8"/>
+        <path d="M20 85 Q60 60 100 85 L100 100 L20 100 Z" fill="#9C7038"/>
+        <g>
+          <ellipse cx="42" cy="72" rx="13" ry="10" fill="#6B9B5E"/>
+          <rect x="39" y="72" width="6" height="12" fill="#C8BE93"/>
+        </g>
+        <g>
+          <circle cx="62" cy="68" r="10" fill="#C2452E"/>
+          <path d="M57 58 Q62 50 67 58" stroke="#6B9B5E" stroke-width="3" fill="none" stroke-linecap="round"/>
+        </g>
+        <g>
+          <path d="M82 84 L90 56 L98 84 Z" fill="#E08A33"/>
+          <path d="M86 56 Q90 46 94 56" stroke="#6B9B5E" stroke-width="3" fill="none" stroke-linecap="round"/>
+        </g>
+      </svg>
+      <p>PT Horti Jaya Lestari merupakan perusahaan yang bergerak di bidang budidaya dan distribusi sayuran dataran tinggi yang berasal dari kawasan Berastagi, Sumatera Utara. Perusahaan ini menjalankan seluruh rangkaian proses secara terintegrasi, mulai dari penanaman benih, panen, pengangkutan, pemrosesan, pengemasan, hingga pengiriman kepada pelanggan, termasuk gerai supermarket besar.</p>
+    </div>
+  </section>
+
+  <section class="landing-section">
+    <h3 class="section-title">Masalah yang Diselesaikan</h3>
+    <div class="grid2">
+      <div class="card problem-card">
+        <span class="problem-icon">📉</span>
+        <p class="card-heading">Selisih Stok Fisik dan Sistem</p>
+        <p>Jumlah stok fisik di gudang sering tidak sesuai dengan data yang tercatat, akibat pencatatan yang terlambat dan terpisah antara barang masuk dan keluar.</p>
+      </div>
+      <div class="card problem-card">
+        <span class="problem-icon">🥀</span>
+        <p class="card-heading">Barang Rusak Akibat Tidak FIFO</p>
+        <p>Barang yang sudah lama tersimpan tidak diprioritaskan untuk dikeluarkan lebih dahulu, sehingga sayuran menjadi layu, busuk, dan tidak layak dikirim.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="landing-section">
+    <h3 class="section-title">Fitur Utama Sistem</h3>
+    <div class="grid3">
+      <div class="card feature-card">
+        <span class="feature-icon">🔐</span>
+        <p class="card-heading">Login Sesuai Peran</p>
+        <p>Admin dan Petugas Gudang punya hak akses masing-masing.</p>
+      </div>
+      <div class="card feature-card">
+        <span class="feature-icon">📥</span>
+        <p class="card-heading">Pencatatan Barang Masuk</p>
+        <p>Dicatat beserta tanggal masuk untuk setiap batch.</p>
+      </div>
+      <div class="card feature-card">
+        <span class="feature-icon">📤</span>
+        <p class="card-heading">Barang Keluar Otomatis (FIFO)</p>
+        <p>Stok berkurang otomatis dari batch yang paling lama masuk.</p>
+      </div>
+      <div class="card feature-card">
+        <span class="feature-icon">📊</span>
+        <p class="card-heading">Status Stok Langsung</p>
+        <p>Dashboard menampilkan kondisi stok terkini secara real-time.</p>
+      </div>
+      <div class="card feature-card">
+        <span class="feature-icon">⚠️</span>
+        <p class="card-heading">Peringatan Stok Minimum</p>
+        <p>Notifikasi saat stok mendekati batas minimum.</p>
+      </div>
+      <div class="card feature-card">
+        <span class="feature-icon">📋</span>
+        <p class="card-heading">Laporan dan Riwayat</p>
+        <p>Rekap stok dan riwayat transaksi untuk evaluasi.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="landing-footer">
+  <p>PT Horti Jaya Lestari &middot; Sistem Kontrol Stok Gudang</p>
+</footer>
+
+</body>
+</html>

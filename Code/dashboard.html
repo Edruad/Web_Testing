@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard - Horti Jaya Lestari</title>
+<link rel="stylesheet" href="../Css/style.css">
+</head>
+<body>
+
+<header>
+  <div class="header-brand">
+    <span class="header-logo">🥬</span>
+    <div>
+      <h1>Horti Jaya Lestari</h1>
+      <p>Kontrol Stok Gudang Sayuran</p>
+    </div>
+  </div>
+  <div class="header-right">
+    <div class="header-user">
+      <div class="header-user-name" id="namaUser"></div>
+      <div class="role-tag" id="peranUser"></div>
+    </div>
+    <button id="btnHamburger" class="hamburger" aria-label="Buka menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<nav id="navUtama">
+    <a class="active" href="dashboard.html">📊 Dashboard</a>
+    <a href="barang-masuk.html">📥 Barang Masuk</a>
+    <a href="barang-keluar.html">📤 Barang Keluar</a>
+    <a class="khusus-admin" href="data-barang.html">🥕 Data Barang</a>
+    <a class="khusus-admin" href="laporan.html">📋 Laporan</a>
+    <a class="khusus-admin" href="akun.html">👤 Akun</a>
+    <button type="button" class="nav-logout" id="logoutBtn">🚪 Keluar</button>
+</nav>
+
+<main>
+  <div class="akses-ditolak" id="aksesDitolak" hidden>
+    <p><span class="badge badge-danger">Akses Ditolak</span></p>
+    <p>Halaman ini hanya dapat diakses oleh Admin.</p>
+  </div>
+
+  <div id="isiHalaman">
+    <h2 class="page-title">Dashboard</h2>
+
+    <div class="grid3">
+      <div class="card stat-card">
+        <span class="stat-card-icon">🥬</span>
+        <div>
+          <div class="stat-card-label">Jenis Barang</div>
+          <div class="big-number" id="statJenis">0</div>
+        </div>
+      </div>
+      <div class="card stat-card warna-oranye">
+        <span class="stat-card-icon">⚠️</span>
+        <div>
+          <div class="stat-card-label">Stok Mendekati Minimum</div>
+          <div class="big-number" id="statMenipis">0</div>
+        </div>
+      </div>
+      <div class="card stat-card warna-merah">
+        <span class="stat-card-icon">⏳</span>
+        <div>
+          <div class="stat-card-label">Batch Perlu Diprioritaskan</div>
+          <div class="big-number" id="statBatchLama">0</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <p class="section-title">Peringatan Stok Minimum</p>
+        <div id="listMenipis"></div>
+        <div class="empty-state" id="kosongMenipis" hidden>
+          <span class="empty-state-icon">✅</span>Semua stok di atas batas minimum.
+        </div>
+      </div>
+
+      <div class="card">
+        <p class="section-title">Prioritas Keluar (Stok Lama &ge;3 hari di Gudang)</p>
+        <div id="listBatchLama"></div>
+        <div class="empty-state" id="kosongBatchLama" hidden>
+          <span class="empty-state-icon">📦</span>Tidak ada batch yang tertahan lama.
+        </div>
+      </div>
+    </div>
+
+    <!-- Khusus Petugas Gudang: daftar barang (hanya lihat) -->
+    <div class="card khusus-petugas" id="areaPetugas" style="margin-top:25px;">
+      <p class="section-title">Daftar Barang</p>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr><th>Nama Barang</th><th>Kategori</th><th>Stok</th><th>Stok Minimum</th><th>Satuan</th><th>Status</th></tr>
+          </thead>
+          <tbody id="tbodyBarangPetugas"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Khusus Admin: daftar barang (kiri, bisa diedit) + tambah barang baru (kanan) -->
+    <div class="grid-barang khusus-admin" id="areaAdmin" style="margin-top:25px;">
+      <div class="card">
+        <p class="section-title">Daftar Barang</p>
+        <p class="form-helper">Klik Edit untuk ubah nama, kategori, stok, stok minimum, dan satuan. Stok = barang yang ada di gudang saat ini.</p>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr><th>Nama Barang</th><th>Kategori</th><th>Stok</th><th>Stok Minimum</th><th>Satuan</th><th></th></tr>
+            </thead>
+            <tbody id="tbodyBarangDash"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <form class="card" id="formTambahBarangDash" novalidate>
+        <p class="section-title">Tambah Barang Baru</p>
+        <label for="tbNama">Nama Barang</label>
+        <input type="text" id="tbNama" placeholder="contoh: Bayam">
+        <label for="tbKategori">Kategori</label>
+        <input type="text" id="tbKategori" placeholder="contoh: Daun">
+        <label for="tbSatuan">Satuan</label>
+        <input type="text" id="tbSatuan" placeholder="kg">
+        <label for="tbStokMin">Stok Minimum</label>
+        <input type="number" id="tbStokMin" min="0" step="1" placeholder="contoh: 20">
+        <button type="submit" class="btn">🥬 Tambah Barang</button>
+        <p class="error-text" id="tbError" hidden></p>
+      </form>
+    </div>
+  </div>
+</main>
+
+<script src="../Js/script.js"></script>
+<script>
+  initDashboard();
+</script>
+</body>
+</html>
